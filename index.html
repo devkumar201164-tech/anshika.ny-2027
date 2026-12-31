@@ -3,793 +3,446 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Little New Year Note for ANSHIKA ✨</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#FAF7F2',
-            offwhite: '#F3EFE6',
-            accent: '#C4A484',
-            espresso: '#33302E',
-            muted: '#6E6761',
-            blush: '#E8C5C0',
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
+  <title>Happy New Year 2027 — Anshika</title>
   <style>
-    /* Smooth scrolling and clean selection */
-    html {
-      scroll-behavior: smooth;
+    /* Design tokens: warm cream surfaces, espresso ink, rose accent */
+    :root {
+      --bg: #f7f4ef;
+      --card: #fffdf9;
+      --ink: #2b2623;
+      --muted: #6f665f;
+      --accent: #b85d68;
+      --accent-soft: #f2e3e5;
+      --border: #e6dfd5;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #FAF7F2;
-      color: #33302E;
-      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fcfaf6 0%, var(--bg) 70%);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      justify-content: center;
+      padding: 28px 18px 80px;
       overflow-x: hidden;
+      position: relative;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Fireworks canvas layer */
-    #fireworksCanvas {
+    /* Full-viewport fireworks canvas behind content */
+    canvas#fx {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 10;
+      z-index: 1;
     }
 
-    /* Floating hearts animation on tap/click */
-    .floating-heart {
+    /* Floating hearts overlay */
+    .floating-hearts {
       position: fixed;
+      inset: 0;
       pointer-events: none;
-      z-index: 9999;
-      font-size: 1.25rem;
-      transform: translate(-50%, -50%) scale(0.6);
-      animation: floatUpAndFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      color: var(--accent);
+      opacity: 0;
+      animation: floatUp var(--dur, 6s) ease-in forwards;
       user-select: none;
     }
 
-    @keyframes floatUpAndFade {
-      0% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.7) rotate(0deg);
-      }
-      50% {
-        opacity: 0.85;
-        transform: translate(calc(-50% + var(--drift, 12px)), -120%) scale(1.15) rotate(var(--rot, 10deg));
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--drift, 20px)), -240%) scale(0.95) rotate(var(--rot, 18deg));
-      }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-108vh) scale(1.25) rotate(22deg); opacity: 0; }
     }
 
-    /* Minimalist 3D Flip Cards */
+    .wrap {
+      width: 100%;
+      max-width: 660px;
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 12px 34px rgba(43, 38, 35, 0.05);
+    }
+
+    .hero { text-align: center; }
+
+    .eyebrow {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .unit {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+
+    .num {
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .note-label {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .note-text {
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .sign {
+      margin-top: 16px;
+      text-align: right;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* 3D interactive flip cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
     .flip-card {
-      perspective: 1000px;
+      perspective: 900px;
+      height: 155px;
       cursor: pointer;
     }
 
-    .flip-card-inner {
+    .flip-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
 
-    .flip-card.is-flipped .flip-card-inner {
+    .flip-card.flipped .flip-inner {
       transform: rotateY(180deg);
     }
 
-    .flip-card-front,
-    .flip-card-back {
+    .face {
       position: absolute;
       inset: 0;
-      -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      border-radius: 1rem;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
     }
 
-    .flip-card-back {
+    .front { background: var(--card); }
+
+    .front span {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .front p {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .back {
+      background: var(--accent-soft);
       transform: rotateY(180deg);
+      font-size: 1rem;
+      line-height: 1.5;
     }
 
-    /* Subtle envelope reveal transition */
-    .letter-content {
-      transition: max-height 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease, transform 0.8s ease;
+    /* 2027 Sparkle Jar section */
+    .fun-box { text-align: center; }
+
+    .wish-quote {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin: 12px 0 18px;
+      padding: 0 8px;
     }
 
-    /* Delicate paper texture feel */
-    .paper-card {
-      background: linear-gradient(145deg, #FFFFFF 0%, #FAF7F2 100%);
-      box-shadow: 0 10px 35px -10px rgba(51, 48, 46, 0.08), 0 2px 6px rgba(51, 48, 46, 0.03);
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .polaroid-card {
-      background: #FFFFFF;
-      box-shadow: 0 12px 30px -12px rgba(51, 48, 46, 0.12);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    button {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 11px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
-    .polaroid-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px -12px rgba(51, 48, 46, 0.16);
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
     }
 
-    /* Soft pulse for sparkles */
-    @keyframes softPulse {
-      0%, 100% { opacity: 0.6; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.1); }
-    }
-    .sparkle-pulse {
-      animation: softPulse 3s ease-in-out infinite;
+    button:active { transform: scale(0.97); }
+
+    .wish-status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      min-height: 22px;
     }
   </style>
 </head>
-<body class="relative min-h-screen antialiased selection:bg-offwhite selection:text-espresso">
+<body>
+  <canvas id="fx"></canvas>
+  <div class="floating-hearts" id="hearts"></div>
 
-  <!-- Background Fireworks Canvas -->
-  <canvas id="fireworksCanvas"></canvas>
-
-  <!-- Main Content Wrapper -->
-  <main class="relative z-20 mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-16">
-
-    <!-- 1. HERO SECTION & COUNTDOWN -->
-    <section class="flex flex-col items-center text-center pt-4 pb-16 sm:pt-8 sm:pb-24">
-      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-white/80 px-4 py-1.5 text-xs tracking-[0.2em] uppercase text-accent shadow-sm backdrop-blur-sm">
-        <span class="sparkle-pulse">✦</span>
-        <span>New Year 2027</span>
-        <span class="sparkle-pulse">✦</span>
+  <main class="wrap">
+    <!-- (1) Hero & live countdown to 2027 IST -->
+    <section class="panel hero">
+      <div class="eyebrow">For Anshika</div>
+      <h1>Happy New Year 2027</h1>
+      <p class="subtitle">Minimalist, quiet, and meant only for you.</p>
+      <div class="countdown" aria-live="polite">
+        <div class="unit"><div class="num" id="d">00</div><div class="label">Days</div></div>
+        <div class="unit"><div class="num" id="h">00</div><div class="label">Hours</div></div>
+        <div class="unit"><div class="num" id="m">00</div><div class="label">Minutes</div></div>
+        <div class="unit"><div class="num" id="s">00</div><div class="label">Seconds</div></div>
       </div>
+    </section>
 
-      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-espresso leading-tight">
-        A Little New Year Note<br class="hidden sm:block" />
-        for <span class="italic text-accent">ANSHIKA</span>
-      </h1>
-
-      <p class="mt-4 max-w-md text-sm sm:text-base font-light text-muted leading-relaxed">
-        Counting down to a bright new beginning. Tap anywhere on the screen for a little surprise.
+    <!-- (2) Hinglish romantic note -->
+    <section class="panel">
+      <div class="note-label">Dil Se</div>
+      <p class="note-text">
+        Sach kahun to kabhi kabhi bas aapka naam dimaag mein aata hai aur bina kisi wajah ke ek dheemi si muskaan aa jaati hai. Aapki awaaz, aapki baatein, aur wo chhoti chhoti baatein jinmein aap khud bhi shayad notice nahi kartin—sab kuch itna khaas lagta hai. Jab aap aas-paas hotin ya bas aapka zikr hota hai, to dil mein ek ajeeb si, pyari si bechaini aur butterflies udne lagti hain. 2027 mein bas itni si tamanna hai ki ek din aamne-saamne baith kar wo saari baatein kahi jaayein jo abhi tak sirf khayalon mein reh gayi hain.
       </p>
+      <div class="sign">— DEV</div>
+    </section>
 
-      <!-- Real-Time Countdown Timer -->
-      <div id="countdownContainer" class="mt-10 w-full max-w-lg">
-        <div class="grid grid-cols-4 gap-2.5 sm:gap-4">
-          <div class="paper-card rounded-2xl border border-accent/20 px-2 py-4 sm:py-5">
-            <div id="days" class="font-serif text-2xl sm:text-4xl font-medium text-espresso">00</div>
-            <div class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.15em] text-muted">Days</div>
-          </div>
-          <div class="paper-card rounded-2xl border border-accent/20 px-2 py-4 sm:py-5">
-            <div id="hours" class="font-serif text-2xl sm:text-4xl font-medium text-espresso">00</div>
-            <div class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.15em] text-muted">Hours</div>
-          </div>
-          <div class="paper-card rounded-2xl border border-accent/20 px-2 py-4 sm:py-5">
-            <div id="minutes" class="font-serif text-2xl sm:text-4xl font-medium text-espresso">00</div>
-            <div class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.15em] text-muted">Minutes</div>
-          </div>
-          <div class="paper-card rounded-2xl border border-accent/20 px-2 py-4 sm:py-5">
-            <div id="seconds" class="font-serif text-2xl sm:text-4xl font-medium text-espresso">00</div>
-            <div class="mt-1 text-[10px] sm:text-xs uppercase tracking-[0.15em] text-muted">Seconds</div>
-          </div>
+    <!-- (3) Interactive flip cards -->
+    <section class="cards">
+      <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 1" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+        <div class="flip-inner">
+          <div class="face front"><span>✨</span><p>Tap to flip</p></div>
+          <div class="face back">Every small moment this year felt softer because you were in it.</div>
         </div>
       </div>
-
-      <!-- Post-midnight greeting (hidden until Jan 1, 2027) -->
-      <div id="newYearBanner" class="hidden mt-10 paper-card rounded-2xl border border-accent/30 px-6 py-6 sm:px-10">
-        <p class="font-serif text-2xl sm:text-3xl italic text-espresso">Happy New Year 2027, Anshika! ✨</p>
-        <p class="mt-2 text-sm text-muted">Wishing you peace, warmth, and endless smiles this year.</p>
+      <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 2" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+        <div class="flip-inner">
+          <div class="face front"><span>🕯️</span><p>Tap to flip</p></div>
+          <div class="face back">Here is to finally getting our long-awaited mulaqat in 2027.</div>
+        </div>
       </div>
-
-      <!-- Subtle Fireworks Trigger Button -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <button id="sparkFireworksBtn" type="button" class="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-white px-5 py-2.5 text-xs sm:text-sm font-medium text-espresso shadow-sm transition hover:bg-offwhite active:scale-95">
-          <span>✨</span>
-          <span>Launch Fireworks</span>
-        </button>
-        <a href="#letter-section" class="inline-flex items-center gap-2 rounded-full bg-espresso px-5 py-2.5 text-xs sm:text-sm font-medium text-cream shadow-sm transition hover:bg-espresso/90 active:scale-95">
-          <span>Read the Note</span>
-          <span>↓</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Delicate divider -->
-    <div class="my-4 flex items-center justify-center gap-4 text-accent/60">
-      <span class="h-px w-16 bg-accent/25"></span>
-      <span class="text-xs">✦</span>
-      <span class="h-px w-16 bg-accent/25"></span>
-    </div>
-
-    <!-- 2. FRAMED MEMORIES / PHOTO GALLERY SECTION -->
-    <section class="py-14 sm:py-20">
-      <div class="text-center mb-10 sm:mb-12">
-        <p class="text-xs uppercase tracking-[0.2em] text-accent">Framed Moments</p>
-        <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-espresso">A Few Favorite Views</h2>
-        <p class="mt-2 text-xs sm:text-sm text-muted font-light">
-          Tap <span class="font-medium text-espresso">Choose Photo</span> to pick from your gallery, or <span class="font-medium text-espresso">↻ Rotate</span> to adjust the angle.
-        </p>
-      </div>
-
-      <!-- Responsive 2-column grid on tablet/desktop, 1-column on mobile -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 max-w-2xl mx-auto">
-
-        <!-- Photo Card 1 -->
-        <figure class="polaroid-card rounded-sm p-3.5 pb-6 sm:rotate-[-1.5deg] hover:rotate-0" data-photo-key="anshika_photo_1">
-          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-offwhite">
-            <img
-              src="IMG_20261231_200054.jpg"
-              alt="Anshika portrait 1"
-              class="gallery-img h-full w-full object-cover object-center transition-transform duration-500"
-              data-rotation="0"
-            />
-            <!-- Friendly fallback overlay when local image fails to load -->
-            <button type="button" class="photo-fallback hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-offwhite/95 text-center p-4 text-muted hover:bg-offwhite transition">
-              <span class="text-2xl">📷</span>
-              <span class="font-serif italic text-sm text-espresso">Tap to add photo</span>
-              <span class="text-[11px] text-muted/80">IMG_20261231_200054.jpg</span>
-            </button>
-            <input type="file" accept="image/*" class="photo-input hidden" />
-            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-              <button type="button" class="pick-photo-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Choose photo from gallery">
-                📷 Choose Photo
-              </button>
-              <button type="button" class="rotate-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Rotate photo">
-                ↻ Rotate
-              </button>
-            </div>
-          </div>
-          <figcaption class="mt-4 text-center font-serif italic text-base text-espresso">
-            That smile ✨
-          </figcaption>
-        </figure>
-
-        <!-- Photo Card 2 -->
-        <figure class="polaroid-card rounded-sm p-3.5 pb-6 sm:rotate-[1.5deg] sm:mt-6 hover:rotate-0" data-photo-key="anshika_photo_2">
-          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-offwhite">
-            <img
-              src="IMG_20261231_200524.jpg"
-              alt="Anshika portrait 2"
-              class="gallery-img h-full w-full object-cover object-center transition-transform duration-500"
-              data-rotation="0"
-            />
-            <button type="button" class="photo-fallback hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-offwhite/95 text-center p-4 text-muted hover:bg-offwhite transition">
-              <span class="text-2xl">📷</span>
-              <span class="font-serif italic text-sm text-espresso">Tap to add photo</span>
-              <span class="text-[11px] text-muted/80">IMG_20261231_200524.jpg</span>
-            </button>
-            <input type="file" accept="image/*" class="photo-input hidden" />
-            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-              <button type="button" class="pick-photo-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Choose photo from gallery">
-                📷 Choose Photo
-              </button>
-              <button type="button" class="rotate-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Rotate photo">
-                ↻ Rotate
-              </button>
-            </div>
-          </div>
-          <figcaption class="mt-4 text-center font-serif italic text-base text-espresso">
-            Simply effortlessly pretty
-          </figcaption>
-        </figure>
-
-        <!-- Photo Card 3 -->
-        <figure class="polaroid-card rounded-sm p-3.5 pb-6 sm:rotate-[1deg] hover:rotate-0" data-photo-key="anshika_photo_3">
-          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-offwhite">
-            <img
-              src="IMG_20261231_200605.jpg"
-              alt="Anshika portrait 3"
-              class="gallery-img h-full w-full object-cover object-center transition-transform duration-500"
-              data-rotation="0"
-            />
-            <button type="button" class="photo-fallback hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-offwhite/95 text-center p-4 text-muted hover:bg-offwhite transition">
-              <span class="text-2xl">📷</span>
-              <span class="font-serif italic text-sm text-espresso">Tap to add photo</span>
-              <span class="text-[11px] text-muted/80">IMG_20261231_200605.jpg</span>
-            </button>
-            <input type="file" accept="image/*" class="photo-input hidden" />
-            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-              <button type="button" class="pick-photo-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Choose photo from gallery">
-                📷 Choose Photo
-              </button>
-              <button type="button" class="rotate-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Rotate photo">
-                ↻ Rotate
-              </button>
-            </div>
-          </div>
-          <figcaption class="mt-4 text-center font-serif italic text-base text-espresso">
-            A favorite moment
-          </figcaption>
-        </figure>
-
-        <!-- Photo Card 4 -->
-        <figure class="polaroid-card rounded-sm p-3.5 pb-6 sm:rotate-[-1.2deg] sm:mt-6 hover:rotate-0" data-photo-key="anshika_photo_4">
-          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-offwhite">
-            <img
-              src="IMG_20261231_200808.jpg"
-              alt="Anshika portrait 4"
-              class="gallery-img h-full w-full object-cover object-center transition-transform duration-500"
-              data-rotation="0"
-            />
-            <button type="button" class="photo-fallback hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-offwhite/95 text-center p-4 text-muted hover:bg-offwhite transition">
-              <span class="text-2xl">📷</span>
-              <span class="font-serif italic text-sm text-espresso">Tap to add photo</span>
-              <span class="text-[11px] text-muted/80">IMG_20261231_200808.jpg</span>
-            </button>
-            <input type="file" accept="image/*" class="photo-input hidden" />
-            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
-              <button type="button" class="pick-photo-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Choose photo from gallery">
-                📷 Choose Photo
-              </button>
-              <button type="button" class="rotate-btn rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-espresso shadow-sm backdrop-blur-sm hover:bg-white transition" title="Rotate photo">
-                ↻ Rotate
-              </button>
-            </div>
-          </div>
-          <figcaption class="mt-4 text-center font-serif italic text-base text-espresso">
-            Wishing you all the happiness in 2027
-          </figcaption>
-        </figure>
-
-      </div>
-    </section>
-
-    <!-- Delicate divider -->
-    <div class="my-4 flex items-center justify-center gap-4 text-accent/60">
-      <span class="h-px w-16 bg-accent/25"></span>
-      <span class="text-xs">✦</span>
-      <span class="h-px w-16 bg-accent/25"></span>
-    </div>
-
-    <!-- 3. THE MAIN LETTER / NOTE SECTION -->
-    <section id="letter-section" class="py-14 sm:py-20">
-      <div class="mx-auto max-w-xl text-center">
-        <p class="text-xs uppercase tracking-[0.2em] text-accent">From the Heart</p>
-        <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-espresso">A Note for You</h2>
-
-        <!-- Clickable Minimalist Envelope Card -->
-        <div class="mt-8 paper-card relative rounded-2xl border border-accent/25 p-7 sm:p-11 text-left">
-          <!-- Subtle wax-seal style emblem -->
-          <div class="absolute -top-4 left-1/2 -translate-x-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 bg-offwhite text-xs text-accent shadow-sm">
-            ♡
-          </div>
-
-          <p class="font-serif text-lg sm:text-xl leading-relaxed sm:leading-loose text-espresso/95">
-            ANSHIKA, ap se milkar mera ye sal to apne bohot hi jada khubsurat kar diya. Bas ab to apse mile bina mere se raha nahi ja raha hai. Bas ap se mera mulakat hi mera gift hai. Happy New Year. 💌
-          </p>
-
-          <div class="mt-8 flex items-center justify-between border-t border-accent/15 pt-5">
-            <span class="text-xs uppercase tracking-[0.15em] text-muted">December 31, 2026</span>
-            <span class="font-serif italic text-lg text-espresso">— From DEV</span>
-          </div>
+      <div class="flip-card" role="button" tabindex="0" aria-label="Flip card 3" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped');}">
+        <div class="flip-inner">
+          <div class="face front"><span>💌</span><p>Tap to flip</p></div>
+          <div class="face back">No filters, no noise—just wishing you peace and big smiles.</div>
         </div>
       </div>
     </section>
 
-    <!-- Delicate divider -->
-    <div class="my-4 flex items-center justify-center gap-4 text-accent/60">
-      <span class="h-px w-16 bg-accent/25"></span>
-      <span class="text-xs">✦</span>
-      <span class="h-px w-16 bg-accent/25"></span>
-    </div>
-
-    <!-- 4. INTERACTIVE FLIP CARDS ("A Few Things for 2027") -->
-    <section class="py-14 sm:py-20">
-      <div class="text-center mb-10">
-        <p class="text-xs uppercase tracking-[0.2em] text-accent">Little Notes</p>
-        <h2 class="mt-2 font-serif text-3xl sm:text-4xl text-espresso">A Few Things for 2027</h2>
-        <p class="mt-2 text-xs sm:text-sm text-muted font-light">Tap each card to reveal what's inside.</p>
+    <!-- (4) 2027 Sparkle Jar -->
+    <section class="panel fun-box">
+      <div class="note-label">2027 Sparkle Jar</div>
+      <div class="wish-quote" id="wishQuote">Tap "Draw a Line" for a little 2027 surprise.</div>
+      <div class="btn-row">
+        <button class="primary" id="drawBtn" type="button">Draw a Line</button>
+        <button id="wishBtn" type="button">Make a 2027 Wish</button>
       </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto">
-
-        <!-- Flip Card 1 -->
-        <div class="flip-card h-44" role="button" tabindex="0" aria-label="Flip card: My 2027 Wish">
-          <div class="flip-card-inner">
-            <div class="flip-card-front paper-card flex flex-col items-center justify-center border border-accent/25 p-6 text-center">
-              <span class="text-accent text-lg mb-2">✦</span>
-              <h3 class="font-serif text-xl text-espresso">My 2027 Wish</h3>
-              <span class="mt-3 text-[11px] uppercase tracking-[0.15em] text-muted">Tap to open</span>
-            </div>
-            <div class="flip-card-back flex flex-col items-center justify-center border border-accent/40 bg-offwhite p-6 text-center shadow-inner">
-              <p class="font-serif italic text-base text-espresso leading-relaxed">
-                "That you always keep smiling the way you do, and that every dream you chase finds its way to you."
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Flip Card 2 -->
-        <div class="flip-card h-44" role="button" tabindex="0" aria-label="Flip card: One Small Hope">
-          <div class="flip-card-inner">
-            <div class="flip-card-front paper-card flex flex-col items-center justify-center border border-accent/25 p-6 text-center">
-              <span class="text-accent text-lg mb-2">✿</span>
-              <h3 class="font-serif text-xl text-espresso">One Small Hope</h3>
-              <span class="mt-3 text-[11px] uppercase tracking-[0.15em] text-muted">Tap to open</span>
-            </div>
-            <div class="flip-card-back flex flex-col items-center justify-center border border-accent/40 bg-offwhite p-6 text-center shadow-inner">
-              <p class="font-serif italic text-base text-espresso leading-relaxed">
-                "Getting to see you and catch up properly sometime soon. No rush, just looking forward to it."
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Flip Card 3 -->
-        <div class="flip-card h-44" role="button" tabindex="0" aria-label="Flip card: A Gentle Reminder">
-          <div class="flip-card-inner">
-            <div class="flip-card-front paper-card flex flex-col items-center justify-center border border-accent/25 p-6 text-center">
-              <span class="text-accent text-lg mb-2">♡</span>
-              <h3 class="font-serif text-xl text-espresso">A Gentle Reminder</h3>
-              <span class="mt-3 text-[11px] uppercase tracking-[0.15em] text-muted">Tap to open</span>
-            </div>
-            <div class="flip-card-back flex flex-col items-center justify-center border border-accent/40 bg-offwhite p-6 text-center shadow-inner">
-              <p class="font-serif italic text-base text-espresso leading-relaxed">
-                "You genuinely make ordinary days feel a lot brighter just by being yourself."
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Flip Card 4 -->
-        <div class="flip-card h-44" role="button" tabindex="0" aria-label="Flip card: Here's to...">
-          <div class="flip-card-inner">
-            <div class="flip-card-front paper-card flex flex-col items-center justify-center border border-accent/25 p-6 text-center">
-              <span class="text-accent text-lg mb-2">✧</span>
-              <h3 class="font-serif text-xl text-espresso">Here's to...</h3>
-              <span class="mt-3 text-[11px] uppercase tracking-[0.15em] text-muted">Tap to open</span>
-            </div>
-            <div class="flip-card-back flex flex-col items-center justify-center border border-accent/40 bg-offwhite p-6 text-center shadow-inner">
-              <p class="font-serif italic text-base text-espresso leading-relaxed">
-                "Good conversations, peaceful days, and a really wonderful year ahead."
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div class="wish-status" id="wishStatus"></div>
     </section>
 
-    <!-- Delicate divider -->
-    <div class="my-4 flex items-center justify-center gap-4 text-accent/60">
-      <span class="h-px w-16 bg-accent/25"></span>
-      <span class="text-xs">✦</span>
-      <span class="h-px w-16 bg-accent/25"></span>
-    </div>
-
-    <!-- 5. INTERACTIVE ENDING ("Make a New Year Wish") -->
-    <section class="py-14 sm:py-20">
-      <div class="mx-auto max-w-lg text-center paper-card rounded-2xl border border-accent/25 px-6 py-10 sm:px-10">
-        <p class="text-xs uppercase tracking-[0.2em] text-accent">Before You Go</p>
-        <h2 class="mt-2 font-serif text-2xl sm:text-3xl text-espresso">Make a New Year Wish</h2>
-        <p class="mt-2 text-sm text-muted font-light">
-          Type something you're hoping for in 2027 and send it to the stars.
-        </p>
-
-        <form id="wishForm" class="mt-6 flex flex-col gap-3">
-          <input
-            id="wishInput"
-            type="text"
-            maxlength="140"
-            placeholder="Write a little wish for 2027..."
-            class="w-full rounded-xl border border-accent/30 bg-white px-4 py-3 text-sm text-espresso placeholder:text-muted/60 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
-            required
-          />
-          <button
-            type="submit"
-            class="w-full rounded-xl bg-espresso px-5 py-3 text-sm font-medium text-cream shadow-sm transition hover:bg-espresso/90 active:scale-[0.99]"
-          >
-            Send to the Stars ✨
-          </button>
-        </form>
-
-        <!-- Confirmation Message -->
-        <div id="wishFeedback" class="hidden mt-5 rounded-xl border border-accent/30 bg-offwhite/80 p-4 text-sm text-espresso leading-relaxed">
-          May your wish come true in 2027! Happy New Year once again, Anshika.
-          <span class="block mt-1 font-serif italic text-accent">— DEV</span>
-        </div>
-      </div>
+    <!-- (5) Original note from DEV at the very bottom -->
+    <section class="panel">
+      <div class="note-label">A Note</div>
+      <p class="note-text">
+        ANSHIKA, ap se milkar mera ye sal to apne bohot hi jada khubsurat kar diya. Bas ab to apse mile bina mere se raha nahi ja raha hai. Bas ap se mera mulakat hi mera gift hai. Happy New Year. 💌
+      </p>
+      <div class="sign">— DEV</div>
     </section>
-
-    <!-- Footer -->
-    <footer class="pt-6 pb-10 text-center text-xs text-muted/80">
-      <p>Made thoughtfully for <span class="font-medium text-espresso">ANSHIKA</span> · Happy New Year 2027</p>
-      <p class="mt-1 font-serif italic text-accent">With warm wishes, DEV</p>
-    </footer>
-
   </main>
 
   <script>
-    /* =========================================
-       1. REAL-TIME COUNTDOWN TO 2027 (LOCAL TIME)
-       ========================================= */
-    function initCountdown() {
-      const targetDate = new Date(2027, 0, 1, 0, 0, 0).getTime();
-      const daysEl = document.getElementById('days');
-      const hoursEl = document.getElementById('hours');
-      const minutesEl = document.getElementById('minutes');
-      const secondsEl = document.getElementById('seconds');
-      const countdownContainer = document.getElementById('countdownContainer');
-      const newYearBanner = document.getElementById('newYearBanner');
-      let celebrationTriggered = false;
+    // Countdown to midnight IST on Jan 1, 2027
+    const target = new Date("2027-01-01T00:00:00+05:30").getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
 
-      function pad(n) {
-        return String(Math.max(0, n)).padStart(2, '0');
-      }
+    function tick() {
+      const diff = target - Date.now();
+      const totalSec = Math.max(0, Math.floor(diff / 1000));
+      document.getElementById("d").textContent = pad(Math.floor(totalSec / 86400));
+      document.getElementById("h").textContent = pad(Math.floor((totalSec % 86400) / 3600));
+      document.getElementById("m").textContent = pad(Math.floor((totalSec % 3600) / 60));
+      document.getElementById("s").textContent = pad(totalSec % 60);
+    }
+    tick();
+    setInterval(tick, 1000);
 
-      function updateCountdown() {
-        const now = Date.now();
-        const diff = targetDate - now;
+    // Sparkle Jar lines
+    const lines = [
+      "May 2027 bring the easiest conversations and the happiest hello.",
+      "One mulaqat can reset an entire year—saving that seat for you.",
+      "Wishing you calm mornings, late laughs, and zero stress.",
+      "Even without a single photo on this page, the memory stays clear.",
+      "Cheers to 365 new chances to make you smile, Anshika."
+    ];
+    let lineIdx = 0;
 
-        if (diff <= 0) {
-          if (countdownContainer) countdownContainer.classList.add('hidden');
-          if (newYearBanner) newYearBanner.classList.remove('hidden');
-          if (!celebrationTriggered) {
-            celebrationTriggered = true;
-            if (typeof launchCelebrationBurst === 'function') {
-              launchCelebrationBurst(8);
-            }
-          }
-          return;
-        }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        if (daysEl) daysEl.textContent = pad(days);
-        if (hoursEl) hoursEl.textContent = pad(hours);
-        if (minutesEl) minutesEl.textContent = pad(minutes);
-        if (secondsEl) secondsEl.textContent = pad(seconds);
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
+    // Floating hearts generator
+    const heartsLayer = document.getElementById("hearts");
+    function spawnHeart(x = Math.random() * 100, size = 16 + Math.random() * 14) {
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.textContent = Math.random() > 0.4 ? "♡" : "♥";
+      el.style.left = x + "%";
+      el.style.fontSize = size + "px";
+      el.style.setProperty("--dur", (4.5 + Math.random() * 3) + "s");
+      heartsLayer.appendChild(el);
+      setTimeout(() => el.remove(), 8000);
     }
 
-    /* =========================================
-       2. MINIMALIST FIREWORKS ON CANVAS
-       ========================================= */
-    const canvas = document.getElementById('fireworksCanvas');
-    const ctx = canvas ? canvas.getContext('2d') : null;
-    const particles = [];
-    const fireworkColors = ['#C4A484', '#E8C5C0', '#D9B99B', '#B8A99A', '#E6D5B8', '#D4A5A5'];
+    // Fireworks canvas simulation
+    const canvas = document.getElementById("fx");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
 
-    function resizeCanvas() {
-      if (!canvas) return;
+    function resize() {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     }
+    resize();
+    window.addEventListener("resize", resize);
 
-    function createFirework(x, y) {
-      const count = 28 + Math.floor(Math.random() * 14);
-      const color = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        const speed = 1.6 + Math.random() * 3.2;
+    function burst(x = canvas.width * 0.5, y = canvas.height * 0.35) {
+      const palette = ["#b85d68", "#d4a373", "#8c6d62", "#e09f9f"];
+      for (let i = 0; i < 36; i++) {
+        const angle = (Math.PI * 2 * i) / 36 + Math.random() * 0.2;
+        const speed = 1.8 + Math.random() * 4.2;
         particles.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          alpha: 1,
-          decay: 0.014 + Math.random() * 0.012,
-          radius: 1.5 + Math.random() * 1.8,
-          color,
+          life: 1,
+          color: palette[i % palette.length]
         });
       }
     }
 
-    function launchCelebrationBurst(count = 4) {
-      for (let i = 0; i < count; i++) {
-        setTimeout(() => {
-          const x = window.innerWidth * (0.15 + Math.random() * 0.7);
-          const y = window.innerHeight * (0.15 + Math.random() * 0.4);
-          createFirework(x, y);
-        }, i * 260);
-      }
-    }
-
-    function animateFireworks() {
-      if (!ctx || !canvas) return;
+    function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
+      particles = particles.filter((p) => p.life > 0.02);
+      for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.035;
-        p.vx *= 0.99;
-        p.alpha -= p.decay;
-
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.alpha);
+        p.vy += 0.06;
+        p.life *= 0.96;
+        ctx.globalAlpha = p.life;
         ctx.fillStyle = p.color;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
-
-      requestAnimationFrame(animateFireworks);
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(loop);
     }
+    loop();
 
-    /* =========================================
-       3. FLOATING HEARTS ON TOUCH / CLICK
-       ========================================= */
-    const heartSymbols = ['♡', '♥', '❤', '✨'];
-    function spawnHeart(x, y) {
-      const heart = document.createElement('span');
-      heart.className = 'floating-heart';
-      heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
-      heart.style.left = `${x}px`;
-      heart.style.top = `${y}px`;
-      heart.style.color = Math.random() > 0.35 ? '#C4A484' : '#D4A5A5';
-      heart.style.setProperty('--drift', `${(Math.random() - 0.5) * 44}px`);
-      heart.style.setProperty('--rot', `${(Math.random() - 0.5) * 32}deg`);
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 1450);
-    }
-
-    function initInteractiveEffects() {
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
-      animateFireworks();
-
-      const sparkBtn = document.getElementById('sparkFireworksBtn');
-      if (sparkBtn) {
-        sparkBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          launchCelebrationBurst(5);
-        });
-      }
-
-      document.addEventListener('click', (e) => {
-        if (e.target.closest('input, button, a, .flip-card')) return;
-        spawnHeart(e.clientX, e.clientY);
-      });
-
-      document.addEventListener('touchstart', (e) => {
-        if (e.target.closest('input, button, a, .flip-card')) return;
-        const touch = e.touches && e.touches[0];
-        if (touch) spawnHeart(touch.clientX, touch.clientY);
-      }, { passive: true });
-    }
-
-    /* Start countdown and canvas effects safely on DOM ready */
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', () => {
-        initInteractiveEffects();
-        initCountdown();
-      });
-    } else {
-      initInteractiveEffects();
-      initCountdown();
-    }
-
-    /* =========================================
-       4. PHOTO PICKER, FALLBACK & ROTATE
-       ========================================= */
-    document.querySelectorAll('.polaroid-card').forEach((card) => {
-      const storageKey = card.getAttribute('data-photo-key');
-      const img = card.querySelector('.gallery-img');
-      const fallback = card.querySelector('.photo-fallback');
-      const fileInput = card.querySelector('.photo-input');
-      const pickBtn = card.querySelector('.pick-photo-btn');
-      const rotateBtn = card.querySelector('.rotate-btn');
-
-      // Show fallback if default image cannot load (e.g., under content:// on Android)
-      img.addEventListener('error', () => {
-        img.classList.add('hidden');
-        fallback.classList.remove('hidden');
-      });
-
-      img.addEventListener('load', () => {
-        img.classList.remove('hidden');
-        fallback.classList.add('hidden');
-      });
-
-      // Restore previously picked photo from localStorage if available
-      try {
-        const savedDataUrl = localStorage.getItem(storageKey);
-        if (savedDataUrl) {
-          img.src = savedDataUrl;
-        }
-      } catch (err) {
-        // Ignore storage access errors
-      }
-
-      // Trigger hidden file input
-      const openPicker = (e) => {
-        e.stopPropagation();
-        fileInput.click();
-      };
-
-      pickBtn.addEventListener('click', openPicker);
-      fallback.addEventListener('click', openPicker);
-
-      // Read selected image and persist to localStorage
-      fileInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          const dataUrl = event.target.result;
-          img.src = dataUrl;
-          img.classList.remove('hidden');
-          fallback.classList.add('hidden');
-          try {
-            localStorage.setItem(storageKey, dataUrl);
-          } catch (err) {
-            // Quota exceeded or storage disabled; photo still shows for this session
-          }
-        };
-        reader.readAsDataURL(file);
-      });
-
-      // Rotate image 90 degrees at a time
-      rotateBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const currentRot = parseInt(img.getAttribute('data-rotation') || '0', 10);
-        const nextRot = (currentRot + 90) % 360;
-        img.setAttribute('data-rotation', String(nextRot));
-        img.style.transform = `rotate(${nextRot}deg)`;
-      });
+    // Interactive controls
+    document.getElementById("drawBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("wishQuote").textContent = lines[lineIdx % lines.length];
+      lineIdx++;
+      burst(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * 0.35);
+      for (let i = 0; i < 5; i++) spawnHeart(20 + Math.random() * 60);
     });
 
-    /* =========================================
-       5. INTERACTIVE FLIP CARDS
-       ========================================= */
-    document.querySelectorAll('.flip-card').forEach((card) => {
-      card.addEventListener('click', () => {
-        card.classList.toggle('is-flipped');
-      });
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          card.classList.toggle('is-flipped');
-        }
-      });
+    document.getElementById("wishBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.getElementById("wishStatus").textContent = "Wish locked in for 2027 ✨";
+      burst(window.innerWidth * 0.5, window.innerHeight * 0.45);
+      for (let i = 0; i < 10; i++) spawnHeart(Math.random() * 100, 20);
     });
 
-    /* =========================================
-       6. MAKE A WISH FORM
-       ========================================= */
-    const wishForm = document.getElementById('wishForm');
-    const wishInput = document.getElementById('wishInput');
-    const wishFeedback = document.getElementById('wishFeedback');
-
-    wishForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!wishInput.value.trim()) return;
-      wishFeedback.classList.remove('hidden');
-      wishInput.value = '';
-      launchCelebrationBurst(5);
+    document.addEventListener("click", (e) => {
+      spawnHeart((e.clientX / window.innerWidth) * 100, 18);
+      burst(e.clientX, e.clientY);
     });
+
+    setInterval(() => spawnHeart(Math.random() * 100, 14), 2200);
   </script>
 </body>
 </html>
